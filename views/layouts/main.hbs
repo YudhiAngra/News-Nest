@@ -1,0 +1,82 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <title>NewsNest</title>
+  <link rel="stylesheet" href="/css/style.css" />
+  <link rel="shortcut icon" href="/images/logo.png" type="image/x-icon">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/icon?family=Material+Icons" rel="stylesheet" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+</head>
+<body>
+
+  <!-- Navbar -->
+  <nav class="navbar">
+    <a href="/" class="app-name">NewsNest</a>
+
+    <div class="nav-links" id="nav-links">
+      {{#if isAuthenticated}}
+        <a href="/dashboard">Dashboard</a>
+        <a href="/favorites">Favorite City</a>
+        <a href="/saved">Saved News</a>
+        <a href="/history">History</a>
+        <a href="/logout">Logout</a>
+        {{!-- <span class="welcome-text">Hi, {{userName}} 👋</span> --}}
+      {{else}}
+        <a href="/login">Login</a>
+        <a href="/signup">Sign Up</a>
+      {{/if}}
+    </div>
+
+    <div class="nav-controls">
+      <button id="theme-toggle" aria-label="Toggle dark/light theme">🌓</button>
+      <button class="hamburger" id="hamburger-btn" aria-label="Toggle menu">&#9776;</button>
+    </div>
+  </nav>
+
+  <!-- Flash Messages -->
+  {{#if success_msg}}
+  <div class="flash success">{{success_msg}}</div>
+{{/if}}
+
+{{#if error_msg}}
+  <div class="flash error">{{error_msg}}</div>
+{{/if}}
+
+
+  {{{body}}}
+
+  <script>
+    const toggleBtn = document.getElementById('theme-toggle');
+    const body = document.body;
+    const hamburgerBtn = document.getElementById('hamburger-btn');
+    const navLinks = document.getElementById('nav-links');
+
+    if (localStorage.getItem('theme') === 'dark') {
+      body.classList.add('dark');
+    }
+
+    toggleBtn.addEventListener('click', () => {
+      body.classList.toggle('dark');
+      localStorage.setItem('theme', body.classList.contains('dark') ? 'dark' : 'light');
+    });
+
+    hamburgerBtn.addEventListener('click', () => {
+      navLinks.classList.toggle('active');
+    });
+     // ✅ Auto-hide flash messages after 4 seconds
+  setTimeout(() => {
+    const flashMessages = document.querySelectorAll('.flash');
+    flashMessages.forEach(msg => {
+      msg.style.transition = 'opacity 0.5s ease';
+      msg.style.opacity = '0';
+      setTimeout(() => msg.remove(), 500); // remove after fade-out
+    });
+  }, 4000); // 4 seconds
+  </script>
+
+  
+
+</body>
+</html>
